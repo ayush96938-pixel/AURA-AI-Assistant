@@ -71,9 +71,11 @@ export default function LandingPage() {
             Locked in with maximum aura. AURA autonomously organizes your schedule, cleans your chaos, 
             remembers everything, and executes tasks while you stay chill. 100% rizz, 0% brain rot.
           </p>
-          <p className="text-xs tracking-widest uppercase text-gray-400/90 mb-10">
-            Made by <span className="text-gray-200 font-semibold">Ayush</span>
-          </p>
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-blue-600/30 via-cyan-500/20 to-purple-600/30 border border-cyan-400/50 shadow-lg shadow-cyan-500/20 mb-10">
+            <span className="text-sm font-bold tracking-wide text-white">
+              ✨ Made by <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent font-black">Ayush</span>
+            </span>
+          </div>
           <div className="flex items-center justify-center gap-4">
             <Link
               href="/register"

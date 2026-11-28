@@ -130,9 +130,13 @@ export default function Sidebar({ mobileOpen = false, setMobileOpen }: SidebarPr
           {(isMobileView || !collapsed) && <span>Sign out</span>}
         </button>
         {(isMobileView || !collapsed) && (
-          <p className="mt-2 pt-2 border-t border-blue-900/20 text-center text-[11px] tracking-wider uppercase text-gray-500">
-            Made by <span className="text-gray-300 font-medium">Ayush</span>
-          </p>
+          <div className="mt-3 pt-3 border-t border-blue-900/30 flex justify-center">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-blue-600/30 to-cyan-500/30 border border-cyan-400/40">
+              <span className="text-xs font-bold text-white">
+                ✨ Made by <span className="text-cyan-300 font-black">Ayush</span>
+              </span>
+            </div>
+          </div>
         )}
       </div>
     </div>

@@ -119,9 +119,13 @@ export default function LoginPage() {
             </Link>
           </p>
         </div>
-        <p className="text-center mt-5 text-xs tracking-wider uppercase text-gray-500">
-          Made by <span className="text-gray-300 font-medium">Ayush</span>
-        </p>
+        <div className="mt-6 flex justify-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/30 to-cyan-500/30 border border-cyan-400/50 shadow-md shadow-cyan-500/15">
+            <span className="text-xs font-bold tracking-wide text-white">
+              ✨ Made by <span className="text-cyan-300 font-black">Ayush</span>
+            </span>
+          </div>
+        </div>
       </motion.div>
     </div>
   );
