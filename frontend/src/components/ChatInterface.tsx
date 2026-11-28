@@ -37,6 +37,7 @@ export default function ChatInterface() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [listening, setListening] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [showHistoryMobile, setShowHistoryMobile] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<ISpeechRecognition | null>(null);
@@ -137,6 +138,7 @@ export default function ChatInterface() {
       const conv = await api.getConversation(id);
       setMessages(conv.messages as Message[]);
       setConversationId(id);
+      setShowHistoryMobile(false);
     } catch (e) {}
   };
 
@@ -153,9 +155,23 @@ export default function ChatInterface() {
   };
 
   return (
-    <div className="flex h-full gap-4">
-      {/* Conversation history sidebar */}
-      <div className="w-64 flex-shrink-0 bg-black/20 rounded-2xl border border-blue-900/20 overflow-hidden flex flex-col">
+    <div className="flex h-[calc(100vh-5rem)] md:h-full gap-4 relative">
+      {/* Mobile history toggle button */}
+      <div className="md:hidden absolute top-2 right-2 z-20">
+        <button
+          onClick={() => setShowHistoryMobile(!showHistoryMobile)}
+          className="px-3 py-1.5 text-xs bg-slate-900/90 border border-blue-800/40 text-blue-300 rounded-xl backdrop-blur-md"
+        >
+          {showHistoryMobile ? "Close History" : "📜 Past Chats"}
+        </button>
+      </div>
+
+      {/* Conversation history sidebar (responsive) */}
+      <div
+        className={`${
+          showHistoryMobile ? "flex absolute inset-0 z-30" : "hidden"
+        } md:flex w-full md:w-64 flex-shrink-0 bg-slate-950/90 md:bg-black/20 rounded-2xl border border-blue-900/20 overflow-hidden flex-col backdrop-blur-lg md:backdrop-blur-none`}
+      >
         <div className="p-3 border-b border-blue-900/20">
           <button
             onClick={newChat}
