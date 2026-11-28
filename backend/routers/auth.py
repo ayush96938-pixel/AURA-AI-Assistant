@@ -25,7 +25,7 @@ class RegisterRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: str  # Can be email or username (e.g. Aurafarmer)
     password: str
 
 
@@ -62,7 +62,15 @@ async def register(data: RegisterRequest, db: AsyncSession = Depends(get_db)):
 
 @router.post("/login")
 async def login(data: LoginRequest, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User).where(User.email == data.email))
+    clean_identifier = data.email.strip().lower()
+    
+    # Allow login by email or name/username (e.g. Aurafarmer)
+    result = await db.execute(
+        select(User).where(
+            (User.email == clean_identifier) | 
+            (User.name.ilike(data.email.strip()))
+        )
+    )
     user = result.scalar_one_or_none()
 
     if not user or not user.hashed_password or not verify_password(data.password, user.hashed_password):

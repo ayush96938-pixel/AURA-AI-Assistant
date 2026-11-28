@@ -339,15 +339,36 @@ export interface AnalyticsData {
   category_distribution: Array<{ name: string; value: number }>;
 }
 
+export interface AdminUserRecord extends User {
+  is_active: boolean;
+  last_login?: string;
+  auth_provider: "google" | "email";
+  task_stats: {
+    total: number;
+    completed: number;
+    pending: number;
+    urgent: number;
+    completion_rate: number;
+  };
+  activity: {
+    ai_conversations: number;
+    documents_uploaded: number;
+    aura_score: number;
+  };
+}
+
 export interface AdminAnalytics {
   stats: {
     total_users: number;
     active_users: number;
     total_tasks: number;
+    total_completed_tasks: number;
+    overall_completion_rate: number;
     total_conversations: number;
     total_documents: number;
+    total_memories: number;
   };
-  recent_users: User[];
+  recent_users: AdminUserRecord[];
 }
 
 export const api = new ApiClient(API_URL);
