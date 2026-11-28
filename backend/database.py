@@ -26,6 +26,6 @@ async def get_db():
 
 
 async def init_db():
-    from models import user, task, calendar_event, memory, document, conversation, analytics
+    from models import user, task, calendar_event, memory, document, analytics
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
