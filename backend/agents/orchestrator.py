@@ -30,7 +30,7 @@ async def route_request(message: str, user_context: dict = None) -> dict:
     """Determine which agent should handle this request."""
     prompt = ROUTING_PROMPT.replace("{message}", message)
     try:
-        response = await get_response(prompt, model_name="gemini-flash-latest")
+        response = await get_response(prompt, model_name="gemini-flash-lite-latest")
         match = re.search(r'\{.*?\}', response, re.DOTALL)
         if match:
             return json.loads(match.group())

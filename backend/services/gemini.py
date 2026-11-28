@@ -30,7 +30,7 @@ Current user: Ayush Singh
 """
 
 
-DEFAULT_MODEL = "gemini-flash-latest"
+DEFAULT_MODEL = "gemini-flash-lite-latest"
 
 
 def get_model(model_name: str = DEFAULT_MODEL) -> genai.GenerativeModel:
