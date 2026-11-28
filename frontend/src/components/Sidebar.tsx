@@ -129,6 +129,11 @@ export default function Sidebar({ mobileOpen = false, setMobileOpen }: SidebarPr
           <LogOut className="w-4 h-4 flex-shrink-0" />
           {(isMobileView || !collapsed) && <span>Sign out</span>}
         </button>
+        {(isMobileView || !collapsed) && (
+          <p className="mt-2 pt-2 border-t border-blue-900/20 text-center text-[11px] tracking-wider uppercase text-gray-500">
+            Made by <span className="text-gray-300 font-medium">Ayush</span>
+          </p>
+        )}
       </div>
     </div>
   );

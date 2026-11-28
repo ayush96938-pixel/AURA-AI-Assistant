@@ -67,9 +67,12 @@ export default function LandingPage() {
             <br />
             <span className="gradient-text">Life Assistant Aura</span>
           </h1>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-4 leading-relaxed font-normal">
             Locked in with maximum aura. AURA autonomously organizes your schedule, cleans your chaos, 
             remembers everything, and executes tasks while you stay chill. 100% rizz, 0% brain rot.
+          </p>
+          <p className="text-xs tracking-widest uppercase text-gray-400/90 mb-10">
+            Made by <span className="text-gray-200 font-semibold">Ayush</span>
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link

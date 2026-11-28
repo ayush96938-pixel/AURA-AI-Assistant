@@ -135,6 +135,9 @@ export default function RegisterPage() {
             </Link>
           </p>
         </div>
+        <p className="text-center mt-5 text-xs tracking-wider uppercase text-gray-500">
+          Made by <span className="text-gray-300 font-medium">Ayush</span>
+        </p>
       </motion.div>
     </div>
   );
