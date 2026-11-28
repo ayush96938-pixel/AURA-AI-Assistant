@@ -1,16 +1,15 @@
-import chromadb
-from chromadb.config import Settings
 from core.config import settings
 from services.gemini import get_embeddings
 import uuid
-from typing import Optional
+from typing import Optional, Any
 
-_client: Optional[chromadb.PersistentClient] = None
+_client: Optional[Any] = None
 
 
-def get_chroma_client() -> chromadb.PersistentClient:
+def get_chroma_client():
     global _client
     if _client is None:
+        import chromadb
         _client = chromadb.PersistentClient(
             path=settings.CHROMA_PERSIST_DIR,
         )

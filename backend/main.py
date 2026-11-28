@@ -32,11 +32,11 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         settings.FRONTEND_URL,
+        "https://aura-frontend-runj.onrender.com",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "https://*.vercel.app",
-        "https://*.netlify.app",
     ],
+    allow_origin_regex=r"https://.*\.(onrender\.com|vercel\.app|netlify\.app)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

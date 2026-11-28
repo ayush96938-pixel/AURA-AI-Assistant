@@ -29,7 +29,10 @@ Current user: Ayush Singh
 """
 
 
-def get_model(model_name: str = "gemini-2.0-flash-exp") -> genai.GenerativeModel:
+DEFAULT_MODEL = "gemini-flash-latest"
+
+
+def get_model(model_name: str = DEFAULT_MODEL) -> genai.GenerativeModel:
     return genai.GenerativeModel(
         model_name=model_name,
         system_instruction=SYSTEM_PROMPT,
@@ -43,7 +46,7 @@ def get_model(model_name: str = "gemini-2.0-flash-exp") -> genai.GenerativeModel
 async def stream_response(
     prompt: str,
     history: list = None,
-    model_name: str = "gemini-2.0-flash-exp",
+    model_name: str = DEFAULT_MODEL,
 ) -> AsyncGenerator[str, None]:
     model = get_model(model_name)
     chat = model.start_chat(history=history or [])
@@ -56,7 +59,7 @@ async def stream_response(
 async def get_response(
     prompt: str,
     history: list = None,
-    model_name: str = "gemini-2.0-flash-exp",
+    model_name: str = DEFAULT_MODEL,
 ) -> str:
     model = get_model(model_name)
     chat = model.start_chat(history=history or [])
@@ -66,7 +69,7 @@ async def get_response(
 
 async def get_embeddings(text: str) -> list[float]:
     result = genai.embed_content(
-        model="models/text-embedding-004",
+        model="models/gemini-embedding-001",
         content=text,
         task_type="retrieval_document",
     )

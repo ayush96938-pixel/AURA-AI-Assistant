@@ -29,10 +29,8 @@ User message: {message}
 async def route_request(message: str, user_context: dict = None) -> dict:
     """Determine which agent should handle this request."""
     prompt = ROUTING_PROMPT.format(message=message)
-    response = await get_response(prompt, model_name="gemini-2.0-flash-exp")
-
-    # Extract JSON
     try:
+        response = await get_response(prompt, model_name="gemini-flash-latest")
         match = re.search(r'\{.*?\}', response, re.DOTALL)
         if match:
             return json.loads(match.group())
