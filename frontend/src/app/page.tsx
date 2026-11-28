@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import AuraLogo from "@/components/AuraLogo";
 import { Zap, Brain, CheckSquare, Calendar, Mic, FileText, ArrowRight, Shield } from "lucide-react";
 
 const features = [
@@ -34,12 +35,9 @@ export default function LandingPage() {
 
       {/* Navbar */}
       <nav className="relative z-10 flex items-center justify-between px-8 py-5 border-b border-blue-900/20">
-        <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
-            <Zap className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-2xl font-bold gradient-text">AURA</span>
-        </div>
+        <Link href="/" className="hover:opacity-90 transition-opacity">
+          <AuraLogo size="md" />
+        </Link>
         <div className="flex items-center gap-4">
           <Link href="/login" className="text-gray-400 hover:text-white transition-colors text-sm">
             Sign in
@@ -60,18 +58,18 @@ export default function LandingPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-900/30 border border-blue-700/30 rounded-full text-blue-300 text-sm mb-8">
-            <Zap className="w-4 h-4" />
-            Powered by Gemini AI
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-500/20 via-blue-900/30 to-purple-900/30 border border-orange-500/30 rounded-full text-orange-300 text-sm mb-8 font-medium shadow-lg shadow-orange-500/10">
+            <span className="text-base">🔥</span>
+            <span>+1,000,000 Aura · Powered by Gemini AI · No Cap Productivity</span>
           </div>
-          <h1 className="text-6xl md:text-8xl font-bold mb-6 leading-tight">
-            Your AI
+          <h1 className="text-6xl md:text-8xl font-black mb-6 leading-tight tracking-tight">
+            Infinite
             <br />
-            <span className="gradient-text">Life Assistant</span>
+            <span className="gradient-text">Life Assistant Aura</span>
           </h1>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            AURA is an autonomous AI system that understands your intentions, manages your 
-            productivity, remembers your context, and executes actions on your behalf.
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+            Locked in with maximum aura. AURA autonomously organizes your schedule, cleans your chaos, 
+            remembers everything, and executes tasks while you stay chill. 100% rizz, 0% brain rot.
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link

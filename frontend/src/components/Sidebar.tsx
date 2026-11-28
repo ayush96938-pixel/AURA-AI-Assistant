@@ -8,6 +8,7 @@ import {
   Brain, FileText, BarChart3, Settings, Shield, LogOut, Zap, Menu, X
 } from "lucide-react";
 import { useState } from "react";
+import AuraLogo from "@/components/AuraLogo";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -34,23 +35,14 @@ export default function Sidebar() {
       {/* Logo */}
       <div className="flex items-center justify-between p-4 border-b border-blue-900/30">
         {!collapsed && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex items-center gap-2"
-          >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
-              <Zap className="w-4 h-4 text-white" />
-            </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-              AURA
-            </span>
-          </motion.div>
+          <Link href="/dashboard">
+            <AuraLogo size="sm" showText={true} />
+          </Link>
         )}
         {collapsed && (
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center mx-auto">
-            <Zap className="w-4 h-4 text-white" />
-          </div>
+          <Link href="/dashboard" className="mx-auto">
+            <AuraLogo size="sm" showText={false} />
+          </Link>
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { Zap, Mail, Lock, User, Eye, EyeOff, Loader2 } from "lucide-react";
 import Link from "next/link";
+import AuraLogo from "@/components/AuraLogo";
 
 export default function RegisterPage() {
   const { register, loginWithGoogle } = useAuth();
@@ -48,14 +49,11 @@ export default function RegisterPage() {
         className="relative z-10 w-full max-w-md"
       >
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
-              <Zap className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-2xl font-bold gradient-text">AURA</span>
+          <div className="inline-flex items-center justify-center mb-4">
+            <AuraLogo size="lg" tagline="+9999 aura at signup" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Create your account</h1>
-          <p className="text-gray-400 mt-1">Start your AI-powered productivity journey</p>
+          <h1 className="text-2xl font-bold text-white">Lock in with AURA</h1>
+          <p className="text-gray-400 mt-1">Stop procrastination, start generating infinite aura</p>
         </div>
 
         <div className="glass rounded-2xl p-8 border border-blue-900/30">
