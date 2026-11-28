@@ -1,10 +1,11 @@
 import google.generativeai as genai
+import httpx
 from core.config import settings
 import json
 import re
 from typing import Optional, AsyncGenerator
 
-genai.configure(api_key=settings.GEMINI_API_KEY)
+genai.configure(api_key=settings.GEMINI_API_KEY, transport="rest")
 
 SYSTEM_PROMPT = """You are AURA (Autonomous Understanding & Responsive Assistant), an advanced AI personal life assistant created for Ayush Singh.
 
@@ -61,19 +62,52 @@ async def get_response(
     history: list = None,
     model_name: str = DEFAULT_MODEL,
 ) -> str:
-    model = get_model(model_name)
-    chat = model.start_chat(history=history or [])
-    response = await chat.send_message_async(prompt)
-    return response.text
+    try:
+        model = get_model(model_name)
+        chat = model.start_chat(history=history or [])
+        response = await chat.send_message_async(prompt)
+        return response.text
+    except Exception:
+        # Direct REST fallback for maximum reliability
+        contents = []
+        for item in (history or []):
+            role = "model" if item.get("role") == "model" else "user"
+            parts = [{"text": p} if isinstance(p, str) else p for p in item.get("parts", [])]
+            if parts:
+                contents.append({"role": role, "parts": parts})
+        contents.append({"role": "user", "parts": [{"text": prompt}]})
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={settings.GEMINI_API_KEY}"
+        payload = {
+            "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "contents": contents,
+            "generationConfig": {"temperature": 0.7, "maxOutputTokens": 4096},
+        }
+        async with httpx.AsyncClient(timeout=60.0) as client:
+            r = await client.post(url, json=payload)
+            r.raise_for_status()
+            data = r.json()
+            return data["candidates"][0]["content"]["parts"][0]["text"]
 
 
 async def get_embeddings(text: str) -> list[float]:
-    result = genai.embed_content(
-        model="models/gemini-embedding-001",
-        content=text,
-        task_type="retrieval_document",
-    )
-    return result["embedding"]
+    try:
+        result = genai.embed_content(
+            model="models/gemini-embedding-001",
+            content=text,
+            task_type="retrieval_document",
+        )
+        return result["embedding"]
+    except Exception:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent?key={settings.GEMINI_API_KEY}"
+        payload = {
+            "model": "models/gemini-embedding-001",
+            "content": {"parts": [{"text": text}]},
+        }
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            r = await client.post(url, json=payload)
+            r.raise_for_status()
+            return r.json()["embedding"]["values"]
 
 
 def extract_json_from_response(text: str) -> Optional[dict]:

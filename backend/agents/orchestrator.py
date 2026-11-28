@@ -28,7 +28,7 @@ User message: {message}
 
 async def route_request(message: str, user_context: dict = None) -> dict:
     """Determine which agent should handle this request."""
-    prompt = ROUTING_PROMPT.format(message=message)
+    prompt = ROUTING_PROMPT.replace("{message}", message)
     try:
         response = await get_response(prompt, model_name="gemini-flash-latest")
         match = re.search(r'\{.*?\}', response, re.DOTALL)
